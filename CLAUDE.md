@@ -2,6 +2,17 @@
 
 This file provides guidance to Claude Code when working with this repository.
 
+## Shared standards (read first)
+
+@../exploring_standards/core.md
+@../exploring_standards/sites/networking.md
+
+These imports load the estate standards from the private `exploring_standards`
+repo, cloned beside this one. If they didn't load (not cloned on this machine),
+run `gh repo clone bradpenney/exploring_standards ../exploring_standards` before
+writing anything. The standards win over older wording in this file; `core.md`
+says which detail file to read for each kind of work (figures: `figures.md`).
+
 ## Repository Overview
 
 This is a Material for MkDocs site documenting practical networking for SREs and Platform Engineers—DNS, load balancers, TLS, VPCs, Kubernetes networking, and troubleshooting. The site exists to **remove networking mystery** so platform engineers can focus on their actual job: keeping services connected and debugging production issues fast.
@@ -14,41 +25,10 @@ This is a Material for MkDocs site documenting practical networking for SREs and
 - **Tools Link**: Tools site teaches curl/dig, this site teaches what to curl and how to interpret responses
 - **Storage Link**: Network-attached storage (NFS, iSCSI) bridges networking and storage concepts
 
-## Target Persona
+## Audience
 
-**Who they are:** SRE or Platform Engineer responsible for keeping platforms stable and/or building integrations into platforms
-
-**Background:** May or may not have traditional software development background. Could be:
-
-- Former sysadmin learning infrastructure as code
-- Developer transitioning to platform/reliability work
-- DevOps engineer building CI/CD integrations
-- Platform engineer building internal tools and services
-
-**Their job:**
-
-- Maintain platform stability (uptime, performance, reliability)
-- Respond to incidents (on-call rotations, debugging under pressure)
-- Build integrations (APIs, data pipelines, automation)
-- Manage infrastructure as code (Terraform, Ansible, K8s manifests)
-- Work primarily in terminal environments (SSH, remote servers)
-
-**Core networking pain points:**
-
-- "The API is returning 502 errors—is it the load balancer, DNS, or the app?" (needs troubleshooting skills)
-- "Users can't access the service—is it a firewall rule blocking traffic?" (needs security group debugging)
-- "The TLS certificate expired and took down production" (needs certificate management)
-- "Pod can't reach the database—is it a Kubernetes Network Policy?" (needs K8s networking understanding)
-- "This API call is slow—is it network latency or the application?" (needs performance debugging)
-
-**The transformation:** From fighting their tools → commanding their tools. Remove tool friction so they can focus on their actual job: keeping platforms running and building reliable systems.
-
-**Opening pattern:** Start with THEIR specific incident scenario → introduce the networking concept/tool as the solution
-
-Example opening:
-> "It's 2am. The API is timing out. Users are getting 502 errors. You check the application logs—nothing. The pods are running. But something between the client and your service is broken. **This is when you need to understand load balancer health checks.**"
-
-**⚠️ Watch the formula, not just the topic (2026-07-28):** this immersive present-tense scenario is a different risk than "you've done X" (it's inviting the reader into a moment, not claiming their past), but it still bets they're willing to place themselves in it. Fine to keep as the incident-scenario device this site is built around — just don't let "you" load-bear a claim about the reader's specific history elsewhere in the article (that's the pattern eradicated site-wide 2026-07-28: see `feedback_hook_formula_not_reader_biography` in memory).
+This site's audience personas live in the private standards repo
+(`sites/networking.md`, imported above). This repo is public: don't restate them here.
 
 ## Site Structure
 
