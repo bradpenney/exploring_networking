@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>DNS resolution. Your app asks for api.example.com. The OS stub resolver checks /etc/hosts, then its cache; a hit stops there. Otherwise it asks the recursive resolver from /etc/resolv.conf, which does the legwork: it asks a root server, which points to the com TLD servers; the com TLD server points to the authoritative server for example.com; the authoritative server answers api.example.com = 203.0.113.10. The answer returns down the chain and is cached at every layer for its TTL.</title>
+<defs><radialGradient id="eball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cbd5e0"/><stop offset="1" stop-color="#4a5568"/></radialGradient><radialGradient id="vball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff7e0"/><stop offset="0.45" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></radialGradient><radialGradient id="core" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#e2e8f0"/><stop offset="0.45" stop-color="#718096"/><stop offset="1" stop-color="#1a202c"/></radialGradient><radialGradient id="silverball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#c0c6cf"/><stop offset="1" stop-color="#5a6270"/></radialGradient><radialGradient id="copperball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffd2b0"/><stop offset="0.45" stop-color="#c8733c"/><stop offset="1" stop-color="#5e2b10"/></radialGradient><radialGradient id="goldball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.45" stop-color="#e6b422"/><stop offset="1" stop-color="#7a5a00"/></radialGradient><radialGradient id="alball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#f0f6ff"/><stop offset="0.45" stop-color="#a8b8cc"/><stop offset="1" stop-color="#4a5868"/></radialGradient><radialGradient id="glow" r="50%"><stop offset="0" stop-color="#f59e0b" stop-opacity="0.55"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient><linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3748" stop-opacity="0.45"/><stop offset="1" stop-color="#1a202c" stop-opacity="0.15"/></linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.35"/></linearGradient><filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker></defs>
+<rect x="15" y="15" width="870" height="470" rx="14" fill="url(#panel)" stroke="#4a5568" stroke-opacity="0.6"/>
+<text x="450.0" y="48.0" font-size="16" fill="#fbbf24" text-anchor="middle" font-weight="bold">Who answers: the recursive resolver does the legwork, then everyone caches</text>
+<rect x="40" y="100" width="190" height="56" rx="10" fill="#4299e1" fill-opacity="0.15" stroke="#4299e1" stroke-width="2"/>
+<text x="135.0" y="124.0" font-size="13" fill="#4299e1" text-anchor="middle" font-weight="bold">Your app</text>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="135.0" y="143.0" font-size="11" fill="#e6e6e6" text-anchor="middle" font-weight="normal">api.example.com?</text>
+<line x1="135.0" y1="158.0" x2="135.0" y2="196.0" stroke="#4299e1" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="40" y="200" width="190" height="66" rx="10" fill="#38b2ac" fill-opacity="0.15" stroke="#38b2ac" stroke-width="2"/>
+<text x="135.0" y="222.0" font-size="13" fill="#38b2ac" text-anchor="middle" font-weight="bold">OS stub resolver</text>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="135.0" y="241.0" font-size="10" fill="#e6e6e6" text-anchor="middle" font-weight="normal">/etc/hosts, then cache</text>
+<text x="135.0" y="257.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">a hit stops here</text>
+<line x1="232.0" y1="233.0" x2="316.0" y2="233.0" stroke="#38b2ac" stroke-width="2.5" marker-end="url(#arrow)"/>
+<circle cx="420" cy="245" r="90" fill="url(#glow)"/>
+<ellipse cx="430.5" cy="280.0" rx="86.5" ry="5.4" fill="#000" fill-opacity="0.4"/>
+<polygon points="350.0,211.0 490.0,211.0 511.0,197.5 371.0,197.5" fill="#aa8850"/>
+<rect x="350.0" y="211.0" width="140.0" height="64.0" fill="#865606"/>
+<rect x="350.0" y="211.0" width="140.0" height="64.0" fill="url(#gloss)" opacity="0.6"/>
+<polygon points="490.0,275.0 490.0,211.0 511.0,197.5 511.0,261.5" fill="#492f03"/>
+<text x="430.0" y="236.0" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Recursive</text>
+<text x="430.0" y="252.0" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="bold">resolver</text>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="420.0" y="300.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal">from /etc/resolv.conf</text>
+<rect x="650" y="90" width="210" height="60" rx="10" fill="#718096" fill-opacity="0.15" stroke="#718096" stroke-width="2"/>
+<text x="755.0" y="112.0" font-size="13" fill="#718096" text-anchor="middle" font-weight="bold">Root server</text>
+<text x="755.0" y="132.0" font-size="10" fill="#e6e6e6" text-anchor="middle" font-weight="normal" font-style="italic">ask the com TLD servers</text>
+<line x1="500.0" y1="215.0" x2="645.0" y2="112.0" stroke="#718096" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="645.0" y1="128.0" x2="502.0" y2="225.0" stroke="#718096" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="575.0" y="157.5" font-size="12" fill="#718096" text-anchor="middle" font-weight="bold">2</text>
+<rect x="650" y="215" width="210" height="60" rx="10" fill="#9f7aea" fill-opacity="0.15" stroke="#9f7aea" stroke-width="2"/>
+<text x="755.0" y="237.0" font-size="13" fill="#9f7aea" text-anchor="middle" font-weight="bold">com TLD server</text>
+<text x="755.0" y="257.0" font-size="10" fill="#e6e6e6" text-anchor="middle" font-weight="normal" font-style="italic">ask ns1.example.com</text>
+<line x1="500.0" y1="233.0" x2="645.0" y2="237.0" stroke="#9f7aea" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="645.0" y1="253.0" x2="502.0" y2="243.0" stroke="#9f7aea" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="575.0" y="229.0" font-size="12" fill="#9f7aea" text-anchor="middle" font-weight="bold">3</text>
+<rect x="650" y="340" width="210" height="60" rx="10" fill="#48bb78" fill-opacity="0.15" stroke="#48bb78" stroke-width="2"/>
+<text x="755.0" y="362.0" font-size="13" fill="#48bb78" text-anchor="middle" font-weight="bold">Authoritative server</text>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="755.0" y="384.0" font-size="12" fill="#fbbf24" text-anchor="middle" font-weight="bold">203.0.113.10</text>
+<line x1="500.0" y1="251.0" x2="645.0" y2="362.0" stroke="#48bb78" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="645.0" y1="378.0" x2="502.0" y2="261.0" stroke="#48bb78" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="575.0" y="300.5" font-size="12" fill="#48bb78" text-anchor="middle" font-weight="bold">4</text>
+<text x="450.0" y="420.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="normal">The answer returns down the chain and is CACHED at every layer for its TTL,</text>
+<text x="450.0" y="440.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="normal">so the next lookup usually stops at the stub or the recursive resolver.</text>
+</svg>
