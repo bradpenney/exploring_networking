@@ -61,16 +61,10 @@ What HTTPS does **not** do is just as important to internalize:
 
 Consider the most common production setup. The client opens an HTTPS connection, but it doesn't reach your app directly. It reaches a [reverse proxy or load balancer](../../efficiency/api_gateways/reverse_proxies_and_gateways.md) at the edge, which **terminates TLS** and forwards the now-decrypted request onward.
 
-```mermaid
-flowchart TD
-    A[Client] -->|HTTPS encrypted| B[Load balancer / proxy<br/>TERMINATES TLS here]
-    B -->|mTLS to backend<br/>the 2026 standard| C[Your API server]
-    C --> D[Database]
-    style A fill:#1a202c,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style B fill:#326CE5,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style C fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style D fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![TLS termination. The client connects over HTTPS to a load balancer or proxy, which terminates TLS: it decrypts, inspects and routes. From there, mutual TLS to the backend, the 2026 standard, carries the request to your API server, which talks to the database. Without a second TLS leg, everything behind the proxy travels in plaintext.](../../images/https_for_apis/termination.svg){ width="900" }
+<figcaption>Each hop needs its own encryption; termination ends the first one.</figcaption>
+</figure>
 
 Why terminate at the edge instead of in the app?
 
@@ -116,19 +110,10 @@ Ordinary ("one-way") TLS authenticates one side: the server. mTLS adds a second,
 
 In ordinary HTTPS the server holds a certificate, the client verifies it against the chain of trust, and identity stops there — the server never learns who the client is. mTLS closes that gap: **the server also demands a certificate from the client and verifies it against a CA it trusts.**
 
-```mermaid
-sequenceDiagram
-    participant C as Client (or its sidecar)
-    participant S as Server (or its sidecar)
-    C->>S: ClientHello
-    S->>C: ServerHello + server certificate
-    S->>C: CertificateRequest — "send me your cert"
-    Note over C,S: this request is the mTLS difference
-    C->>S: Client certificate + signature (proves it holds the private key)
-    S->>S: Verify client cert chains to a trusted CA
-    S->>C: Finished — handshake complete
-    Note over C,S: encrypted channel, both identities proven
-```
+<figure markdown>
+![The mutual TLS handshake between a client and a server, or their sidecars. ClientHello; ServerHello with the server certificate; then the mTLS difference, a CertificateRequest from the server. The client sends its certificate and a signature proving it holds the private key; the server verifies that the client certificate chains to a trusted CA; Finished completes the handshake. The result is an encrypted channel with both identities proven.](../../images/https_for_apis/mtls.svg){ width="900" }
+<figcaption>One CertificateRequest turns ordinary TLS into mutual TLS.</figcaption>
+</figure>
 
 Walking the steps:
 

@@ -14,15 +14,10 @@ The word "tunnel" gets used loosely — a VPN tunnel, an SSH tunnel, a `ProxyJum
 
 An SSH connection between your client and a server is already an encrypted, authenticated channel. A **tunnel** reuses that channel to carry traffic that didn't ask to be encrypted, or traffic that has no other way to reach its destination — instead of opening a second, separate connection for it.
 
-```mermaid
-graph LR
-    App["Some other traffic<br/>(a DB client, a browser, a second SSH session)"] -->|"rides inside"| Channel["Existing SSH connection<br/>(encrypted, authenticated)"]
-    Channel --> Dest["Destination the traffic<br/>couldn't reach directly"]
-
-    style App fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style Channel fill:#d69e2e,stroke:#cbd5e0,stroke-width:2px,color:#000
-    style Dest fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![An SSH tunnel. Traffic from your machine, a database client, a browser or a second SSH session, rides inside an existing encrypted, authenticated SSH connection to an SSH server that can reach both sides, and continues from there to a destination you cannot reach directly. A direct connection is blocked by the firewall; the tunnel reuses the path SSH already has.](../../images/ssh_tunnels/tunnel.svg){ width="900" }
+<figcaption>The firewall sees only the SSH connection it already allows.</figcaption>
+</figure>
 
 Nothing about the *traffic itself* changes. A Postgres client still speaks the Postgres wire protocol; a second SSH session is still SSH. What changes is the path it travels — inside a channel you already have, instead of a new one you'd otherwise need.
 

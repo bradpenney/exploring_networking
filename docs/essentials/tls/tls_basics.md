@@ -42,19 +42,10 @@ That's this article: the TLS handshake, what a certificate really asserts, and t
 
 TLS (Transport Layer Security, the protocol behind the `s` in `https`) has one job at connection time: let two machines that have never met agree on encryption keys, over a network where anyone might be listening. Everything below happens before the first byte of your actual request:
 
-```mermaid
-sequenceDiagram
-    participant C as Client
-    participant S as Server
-    C->>S: ClientHello — TLS versions and ciphers I support
-    S->>C: ServerHello — here's what we'll use + my CERTIFICATE
-    Note over C: Verify the certificate:<br/>trusted issuer? hostname match? dates valid?
-    C->>S: Key exchange — establish a shared secret
-    Note over C,S: Both derive the same symmetric session keys
-    C->>S: Finished (encrypted)
-    S->>C: Finished (encrypted)
-    Note over C,S: Everything from here is fast, symmetric encryption
-```
+<figure markdown>
+![The TLS handshake between a client and a server. The client sends ClientHello with the TLS versions and ciphers it supports. The server replies with ServerHello, what they will use, and its certificate. The client verifies the certificate: trusted issuer, hostname match, valid dates. A key exchange establishes a shared secret, and both sides derive the same symmetric session keys. Each side sends an encrypted Finished, and everything after that uses fast symmetric encryption. TLS 1.3 sends the key shares inside the two Hello messages, so it completes in one round trip.](../../images/tls_basics/handshake.svg){ width="900" }
+<figcaption>Asymmetric crypto for the introduction, symmetric for everything after.</figcaption>
+</figure>
 
 Three things in that diagram carry most of the weight:
 
@@ -86,14 +77,10 @@ Two SAN details worth knowing before you buy or issue anything:
 
 Anyone can generate a certificate claiming to be `api.example.com`: the format proves nothing. What makes a certificate *mean* something is who signed it, and whether the client can follow signatures back to someone it already trusts.
 
-```mermaid
-flowchart TD
-    R[Root CA certificate<br/>pre-installed in the client's TRUST STORE] -->|signs| I[Intermediate CA certificate]
-    I -->|signs| L[Leaf certificate<br/>api.example.com]
-    style R fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style I fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style L fill:#1a202c,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![The chain of trust. The root CA certificate, already in the client's trust store, signs the intermediate CA certificate, which signs the leaf certificate for api.example.com. The server sends the leaf and the intermediate; the client verifies each signature upward until it reaches a root it already trusts. A missing intermediate breaks the chain even when every certificate is valid.](../../images/tls_basics/chain_of_trust.svg){ width="900" }
+<figcaption>Trust flows down the signatures; verification climbs back up them.</figcaption>
+</figure>
 
 - Every client ships a **trust store**: a bundle of a few hundred **root CA** certificates it trusts unconditionally. Your OS has one, browsers may carry their own, and language runtimes often bundle theirs.
 - Roots don't sign server certificates directly; they're kept offline and sign **intermediates**, which do the day-to-day signing. So your certificate's trust path is leaf → intermediate → root.

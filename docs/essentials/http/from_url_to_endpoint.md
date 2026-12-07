@@ -56,19 +56,10 @@ A URL isn't one thing: it's several routing instructions packed into one string.
 
 Here's what happens between pressing Enter and getting JSON back.
 
-```mermaid
-flowchart TD
-    A[Client has a URL] --> B[DNS: resolve host<br/>api.example.com to an IP]
-    B --> C[Open TCP connection<br/>to that IP on the port]
-    C --> D[TLS handshake<br/>if scheme is https]
-    D --> E[Send HTTP request<br/>for the path]
-    E --> F[Listening process<br/>routes path to a handler]
-    F --> G[Handler runs, returns response]
-    style A fill:#1a202c,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style B fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style F fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style G fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![The URL https://api.example.com:443/orders?status=open read as four routing instructions, in the order they are used. 1, DNS resolves the host api.example.com to 203.0.113.10. 2, TCP connects to that IP on port 443. 3, TLS runs a handshake, because the scheme is https. 4, HTTP sends the request for the path /orders?status=open. Then the listening process routes the path to a handler, which returns the response.](../../images/from_url_to_endpoint/url_journey.svg){ width="900" }
+<figcaption>Four parts of one string, consumed by four different layers.</figcaption>
+</figure>
 
 Each stage is a thing that can be misconfigured, and each maps to a specific debugging command.
 

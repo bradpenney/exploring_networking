@@ -39,18 +39,10 @@ A **load balancer** is the machine that owns that public address. Clients connec
 - ***Who's healthy?*** — notice a dead backend and route around it, in seconds, without anyone updating anything.
 - ***Who's next?*** — spread the traffic so no backend drowns while others idle.
 
-```mermaid
-flowchart TD
-    C[Clients connect to<br/>one public IP] --> LB[Load Balancer]
-    LB --> S1[Backend 10.0.1.10<br/>healthy]
-    LB --> S2[Backend 10.0.1.11<br/>healthy]
-    LB -. health check failing,<br/>removed from rotation .-> S3[Backend 10.0.1.12<br/>unhealthy]
-    style C fill:#1a202c,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style LB fill:#326CE5,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style S1 fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style S2 fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style S3 fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![A load balancer owns one public IP that clients connect to. It spreads traffic across backends 10.0.1.10 and 10.0.1.11, both healthy. Backend 10.0.1.12 is failing its health check and is removed from rotation. Who's healthy and who's next are the same two decisions on every request.](../../images/load_balancer_basics/fan_out.svg){ width="900" }
+<figcaption>Health checks decide who stays in rotation.</figcaption>
+</figure>
 
 !!! tip "Why not just put every server's IP in DNS?"
     You can — it's called DNS round-robin, and resolvers will rotate through the answers. But remember [how DNS caching works](../dns/how_dns_works.md): once a client caches a dead server's IP, it keeps using it until the TTL expires. There's no health checking and no fast failover; a removed record lingers in caches for minutes or hours. A load balancer reacts to a dead backend in seconds, behind an address that never changes. DNS gets clients to the front door; the load balancer handles everything after it.

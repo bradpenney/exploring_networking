@@ -53,19 +53,10 @@ When your code asks for `api.example.com`, two very different kinds of servers g
 - A **recursive resolver** does the legwork. It's the server listed in `/etc/resolv.conf`: your ISP's, your cloud provider's, or a public one like `1.1.1.1`. It chases the delegation chain on your behalf and **caches** what it learns.
 - An **authoritative server** holds the actual records for a zone. It doesn't chase anything — it *is* the answer.
 
-```mermaid
-flowchart TD
-    A[Your app resolves<br/>api.example.com] --> B[OS stub resolver<br/>checks /etc/hosts, then cache]
-    B --> C[Recursive resolver<br/>from /etc/resolv.conf]
-    C --> D[Root server<br/>who handles com?]
-    D --> E[com TLD server<br/>who is authoritative<br/>for example.com?]
-    E --> F[Authoritative server<br/>api.example.com = 203.0.113.10]
-    F --> G[Answer returned and CACHED<br/>at every layer, for TTL seconds]
-    style A fill:#1a202c,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style C fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style F fill:#4a5568,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style G fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![DNS resolution. Your app asks for api.example.com. The OS stub resolver checks /etc/hosts, then its cache; a hit stops there. Otherwise it asks the recursive resolver from /etc/resolv.conf, which does the legwork: it asks a root server, which points to the com TLD servers; the com TLD server points to the authoritative server for example.com; the authoritative server answers api.example.com = 203.0.113.10. The answer returns down the chain and is cached at every layer for its TTL.](../../images/how_dns_works/resolution.svg){ width="900" }
+<figcaption>Three referrals on a cold lookup, then caches answer for the TTL.</figcaption>
+</figure>
 
 The recursive resolver only walks the full chain on a **cache miss**. Most queries never leave it; the answer is already cached from someone else's lookup. That cache is what makes DNS fast, and it's also the entire reason your migration-day traffic split in half.
 

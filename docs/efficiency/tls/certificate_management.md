@@ -100,19 +100,10 @@ Two challenge types do essentially all the work, and choosing between them is th
     - **Unlocks what HTTP-01 can't**: **wildcards** (`*.example.com`) and certificates for **services the internet can't reach** — the CA only ever looks at public DNS, never at your service.
     - Remember the [TXT record's role](../../essentials/dns/how_dns_works.md): this is exactly the "machines prove ownership through DNS" case.
 
-```mermaid
-sequenceDiagram
-    participant AC as ACME client
-    participant LE as Let's Encrypt (CA)
-    participant DNS as Your DNS zone
-    AC->>LE: I want a certificate for api.example.com
-    LE->>AC: Prove it — publish this challenge value
-    AC->>DNS: Create TXT _acme-challenge.api.example.com
-    LE->>DNS: Query the TXT record
-    DNS-->>LE: Value matches
-    LE->>AC: Signed certificate (valid 90 days)
-    Note over AC: Store keypair, schedule renewal,<br/>repeat forever
-```
+<figure markdown>
+![The ACME DNS-01 challenge. The ACME client asks Let's Encrypt for a certificate for api.example.com. Let's Encrypt replies: prove it, publish this challenge value. The client creates the TXT record _acme-challenge.api.example.com in your DNS zone; Let's Encrypt queries it, the value matches, and it issues a signed certificate valid for 90 days. The client stores the keypair and schedules renewal at about day 60, forever.](../../images/certificate_management/acme_dns01.svg){ width="900" }
+<figcaption>Control of the DNS zone is the proof of ownership.</figcaption>
+</figure>
 
 The certificates are deliberately short-lived — Let's Encrypt's are **90 days**. That's not stinginess; it's design: lifetimes short enough that manual renewal is untenable *force* automation, and a stolen key expires quickly. Renewal is just the same challenge again, which clients trigger automatically at about two-thirds of the lifetime — roughly 30 days before expiry, leaving weeks of retry room if something breaks quietly.
 

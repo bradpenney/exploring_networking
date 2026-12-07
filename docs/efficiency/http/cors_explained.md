@@ -57,16 +57,10 @@ The Same-Origin Policy is a sensible default, but real apps legitimately need cr
 
 The critical mental shift: **CORS is the server granting permission, enforced by the browser.** The server attaches headers that say who's allowed; the browser reads those headers and decides whether to let the page's JavaScript see the response. If the headers don't grant permission, the browser blocks the *response* — even though the request may have already reached your server and run.
 
-```mermaid
-flowchart TD
-    A[JS on app.example.com<br/>calls api.example.com] --> B[Browser sends request<br/>with Origin header]
-    B --> C[Server responds with<br/>Access-Control-Allow-Origin?]
-    C -->|Header allows this origin| D[Browser hands response<br/>to the JavaScript ✅]
-    C -->|Header missing/mismatched| E[Browser BLOCKS the response<br/>CORS error ❌]
-    style A fill:#1a202c,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style D fill:#2f855a,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style E fill:#c53030,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![CORS: the server grants permission and the browser enforces it. JavaScript on app.example.com calls api.example.com, and the browser adds an Origin header. The server handles the request and responds, possibly with Access-Control-Allow-Origin. Back in the browser, if the header allows this origin, the response is handed to the JavaScript; if it is missing or mismatched, the browser blocks it with a CORS error. The request already reached the server: CORS only decides whether JavaScript may read the response.](../../images/cors_explained/permission.svg){ width="900" }
+<figcaption>The server states the policy; only the browser enforces it.</figcaption>
+</figure>
 
 ## The Header That Unblocks It
 
@@ -113,15 +107,10 @@ Only if the preflight is approved does the browser send the actual `DELETE`. Thi
 
     The browser will **not** follow a `3xx` redirect returned to an `OPTIONS` preflight — it treats it as a CORS failure and stops. This bites surprisingly often when an API redirects `/orders` to `/orders/` (trailing slash): the preflight gets a `301`, the browser blocks it, and the real request never fires. Answer the preflight with a `2xx` directly on CORS-enabled routes — no redirect.
 
-```mermaid
-sequenceDiagram
-    participant B as Browser
-    participant S as Server
-    B->>S: OPTIONS /orders (preflight: may I DELETE with auth?)
-    S->>B: 204 + Allow-Methods/Headers (yes)
-    B->>S: DELETE /orders/88 (the real request)
-    S->>B: 200 + Allow-Origin
-```
+<figure markdown>
+![A CORS preflight. Before a non-simple request, the browser sends OPTIONS /orders, asking whether it may DELETE with auth. The server answers 204 with Allow-Methods and Allow-Headers: yes. Only then does the real request leave: DELETE /orders/88, answered 200 with Allow-Origin.](../../images/cors_explained/preflight.svg){ width="900" }
+<figcaption>The OPTIONS round trip happens before your request ever leaves.</figcaption>
+</figure>
 
 ## The Headers That Matter
 

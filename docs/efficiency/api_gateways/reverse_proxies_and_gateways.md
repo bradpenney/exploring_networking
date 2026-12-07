@@ -34,20 +34,10 @@ This article demystifies that front door: the reverse proxy and its more capable
 
 A **reverse proxy** is a server that sits between clients and your backend services. Clients talk to *it*; it talks to your services on their behalf and relays the responses back. From the client's perspective, the proxy *is* the API — the real servers are invisible.
 
-```mermaid
-flowchart TD
-    C1[Client] --> P[Reverse Proxy / Gateway<br/>the only public endpoint]
-    C2[Client] --> P
-    P -->|/orders| S1[Orders service]
-    P -->|/users| S2[Users service]
-    P -->|/billing| S3[Billing service]
-    style C1 fill:#1a202c,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style C2 fill:#1a202c,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style P fill:#326CE5,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style S1 fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style S2 fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-    style S3 fill:#2d3748,stroke:#cbd5e0,stroke-width:2px,color:#fff
-```
+<figure markdown>
+![A reverse proxy or gateway as the front door. Clients connect only to it, the only public endpoint. It routes by path into a private network with no public address: /orders to the Orders service, /users to the Users service and /billing to the Billing service.](../../images/reverse_proxies_and_gateways/front_door.svg){ width="900" }
+<figcaption>Clients see one address; the services behind it stay private.</figcaption>
+</figure>
 
 This flips the exposure model from the [direct-binding picture](../../essentials/http/from_url_to_endpoint.md): your services bind to a *private* address, unreachable from the internet, and only the proxy is bound to the public port. The proxy becomes your single, defensible front door — which is exactly why production systems are built this way.
 
