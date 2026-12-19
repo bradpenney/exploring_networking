@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" role="img" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>Three SSH forwarding flags side by side. With ssh -L 5432:db-internal:5432 jump-host, the port opens on your laptop at 127.0.0.1:5432; traffic rides the SSH connection to jump-host, which connects onward to db-internal:5432. With ssh -R 9000:localhost:3000 shared-host, the port opens on shared-host at 127.0.0.1:9000; a process on shared-host connects to it, and the traffic rides back through the SSH connection to localhost:3000 on your laptop. With ssh -D 1080 remote-host, a SOCKS proxy opens on your laptop at 127.0.0.1:1080, and remote-host connects onward to whatever host the client names. Each listening port binds to loopback by default, so only that machine can use it.</title>
+<defs><radialGradient id="eball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cbd5e0"/><stop offset="1" stop-color="#4a5568"/></radialGradient><radialGradient id="vball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff7e0"/><stop offset="0.45" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></radialGradient><radialGradient id="core" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#e2e8f0"/><stop offset="0.45" stop-color="#718096"/><stop offset="1" stop-color="#1a202c"/></radialGradient><radialGradient id="silverball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#c0c6cf"/><stop offset="1" stop-color="#5a6270"/></radialGradient><radialGradient id="copperball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffd2b0"/><stop offset="0.45" stop-color="#c8733c"/><stop offset="1" stop-color="#5e2b10"/></radialGradient><radialGradient id="goldball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.45" stop-color="#e6b422"/><stop offset="1" stop-color="#7a5a00"/></radialGradient><radialGradient id="alball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#f0f6ff"/><stop offset="0.45" stop-color="#a8b8cc"/><stop offset="1" stop-color="#4a5868"/></radialGradient><radialGradient id="glow" r="50%"><stop offset="0" stop-color="#f59e0b" stop-opacity="0.55"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient><linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3748" stop-opacity="0.45"/><stop offset="1" stop-color="#1a202c" stop-opacity="0.15"/></linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.35"/></linearGradient><filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker></defs>
+<rect x="15" y="15" width="870" height="610" rx="14" fill="url(#panel)" stroke="#4a5568" stroke-opacity="0.6"/>
+<text x="450.0" y="48.0" font-size="16" fill="#fbbf24" text-anchor="middle" font-weight="bold">Three forwarding flags: where the port opens, and which way traffic flows</text>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="40.0" y="100.0" font-size="13" fill="#fbbf24" text-anchor="start" font-weight="bold">ssh -L 5432:db-internal:5432 jump-host</text>
+<rect x="40" y="118" width="200" height="96" rx="10" fill="#4299e1" fill-opacity="0.13" stroke="#4299e1" stroke-width="2"/>
+<text x="140.0" y="142.0" font-size="13" fill="#4299e1" text-anchor="middle" font-weight="bold">Your laptop</text>
+<rect x="480" y="118" width="170" height="96" rx="10" fill="#d69e2e" fill-opacity="0.13" stroke="#d69e2e" stroke-width="2"/>
+<text x="565.0" y="142.0" font-size="13" fill="#d69e2e" text-anchor="middle" font-weight="bold">jump-host</text>
+<rect x="242" y="158" width="236" height="34" rx="17" fill="#d69e2e" fill-opacity="0.13" stroke="#d69e2e" stroke-width="2"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="360.0" y="152.0" font-size="10" fill="#d69e2e" text-anchor="middle" font-weight="bold">SSH connection</text>
+<rect x="54.0" y="176" width="172" height="26" rx="13" fill="#48bb78" fill-opacity="0.2" stroke="#48bb78" stroke-width="2"/>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="140.0" y="194.0" font-size="11" fill="#48bb78" text-anchor="middle" font-weight="bold">listens 127.0.0.1:5432</text>
+<line x1="250.0" y1="175.0" x2="470.0" y2="175.0" stroke="#48bb78" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+<line x1="652.0" y1="166.0" x2="712.0" y2="166.0" stroke="#48bb78" stroke-width="2.5" marker-end="url(#arrow)"/>
+<rect x="716" y="140" width="150" height="52" rx="10" fill="#48bb78" fill-opacity="0.1" stroke="#48bb78" stroke-width="2"/>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="791.0" y="171.0" font-size="11" fill="#e6e6e6" text-anchor="middle" font-weight="bold">db-internal:5432</text>
+<text x="360.0" y="228.0" font-size="11" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">jump-host connects onward</text>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="40.0" y="275.0" font-size="13" fill="#fbbf24" text-anchor="start" font-weight="bold">ssh -R 9000:localhost:3000 shared-host</text>
+<rect x="40" y="293" width="200" height="96" rx="10" fill="#4299e1" fill-opacity="0.13" stroke="#4299e1" stroke-width="2"/>
+<text x="140.0" y="317.0" font-size="13" fill="#4299e1" text-anchor="middle" font-weight="bold">Your laptop</text>
+<rect x="480" y="293" width="170" height="96" rx="10" fill="#d69e2e" fill-opacity="0.13" stroke="#d69e2e" stroke-width="2"/>
+<text x="565.0" y="317.0" font-size="13" fill="#d69e2e" text-anchor="middle" font-weight="bold">shared-host</text>
+<rect x="242" y="333" width="236" height="34" rx="17" fill="#d69e2e" fill-opacity="0.13" stroke="#d69e2e" stroke-width="2"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="360.0" y="327.0" font-size="10" fill="#d69e2e" text-anchor="middle" font-weight="bold">SSH connection</text>
+<rect x="487.0" y="351" width="156" height="26" rx="13" fill="#48bb78" fill-opacity="0.2" stroke="#48bb78" stroke-width="2"/>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="565.0" y="369.0" font-size="11" fill="#48bb78" text-anchor="middle" font-weight="bold">listens 127.0.0.1:9000</text>
+<rect x="716" y="315" width="150" height="52" rx="10" fill="#9f7aea" fill-opacity="0.1" stroke="#9f7aea" stroke-width="2"/>
+<text x="791.0" y="338.0" font-size="11" fill="#9f7aea" text-anchor="middle" font-weight="bold">a process on</text>
+<text x="791.0" y="355.0" font-size="11" fill="#9f7aea" text-anchor="middle" font-weight="bold">shared-host</text>
+<line x1="712.0" y1="341.0" x2="656.0" y2="341.0" stroke="#9f7aea" stroke-width="2.5" marker-end="url(#arrow)"/>
+<line x1="470.0" y1="350.0" x2="250.0" y2="350.0" stroke="#48bb78" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="140.0" y="343.0" font-size="11" fill="#e6e6e6" text-anchor="middle" font-weight="bold">your localhost:3000</text>
+<text x="360.0" y="403.0" font-size="11" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">connection comes back to you</text>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="40.0" y="450.0" font-size="13" fill="#fbbf24" text-anchor="start" font-weight="bold">ssh -D 1080 remote-host</text>
+<rect x="40" y="468" width="200" height="96" rx="10" fill="#4299e1" fill-opacity="0.13" stroke="#4299e1" stroke-width="2"/>
+<text x="140.0" y="492.0" font-size="13" fill="#4299e1" text-anchor="middle" font-weight="bold">Your laptop</text>
+<rect x="480" y="468" width="170" height="96" rx="10" fill="#d69e2e" fill-opacity="0.13" stroke="#d69e2e" stroke-width="2"/>
+<text x="565.0" y="492.0" font-size="13" fill="#d69e2e" text-anchor="middle" font-weight="bold">remote-host</text>
+<rect x="242" y="508" width="236" height="34" rx="17" fill="#d69e2e" fill-opacity="0.13" stroke="#d69e2e" stroke-width="2"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="360.0" y="502.0" font-size="10" fill="#d69e2e" text-anchor="middle" font-weight="bold">SSH connection</text>
+<rect x="54.0" y="526" width="172" height="26" rx="13" fill="#48bb78" fill-opacity="0.2" stroke="#48bb78" stroke-width="2"/>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="140.0" y="544.0" font-size="11" fill="#48bb78" text-anchor="middle" font-weight="bold">SOCKS on 127.0.0.1:1080</text>
+<line x1="250.0" y1="525.0" x2="470.0" y2="525.0" stroke="#48bb78" stroke-width="2.5" stroke-dasharray="8 5" marker-end="url(#arrow)"/>
+<line x1="652.0" y1="516.0" x2="712.0" y2="490.0" stroke="#48bb78" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="652.0" y1="516.0" x2="712.0" y2="516.0" stroke="#48bb78" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="652.0" y1="516.0" x2="712.0" y2="542.0" stroke="#48bb78" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="716" y="490" width="150" height="52" rx="10" fill="#48bb78" fill-opacity="0.1" stroke="#48bb78" stroke-width="2"/>
+<text font-family="JetBrains Mono, Consolas, monospace" xml:space="preserve" x="791.0" y="521.0" font-size="11" fill="#e6e6e6" text-anchor="middle" font-weight="bold">any host</text>
+<text x="791.0" y="560.0" font-size="10" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">the client names it</text>
+<text x="360.0" y="578.0" font-size="11" fill="#a0aec0" text-anchor="middle" font-weight="normal" font-style="italic">remote-host connects onward</text>
+<text x="450.0" y="612.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="normal">Green marks the listening port. By default each one binds to loopback, so only that machine can use it.</text>
+</svg>

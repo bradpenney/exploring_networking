@@ -2,7 +2,7 @@
 """Figures for the published Essentials and Efficiency articles.
 
 Hosts, addresses, paths and lifetimes are the articles' own
-(api.example.com, 203.0.113.10, 10.0.1.10-12, /orders, 90 days).
+(api.example.com, 203.0.113.10, 10.0.1.10-12, /orders).
 
 Two facts drawn from how the protocols work:
 
@@ -163,6 +163,64 @@ def tunnel():
                "inside an existing encrypted, authenticated SSH connection to an SSH server that can reach both sides, "
                "and continues from there to a destination you cannot reach directly. A direct connection is blocked "
                "by the firewall; the tunnel reuses the path SSH already has.")
+
+
+def forwards():
+    """-L, -R and -D side by side: where the listening port opens, and which way traffic enters the tunnel."""
+    w, h = 900, 640
+    parts = frame(w, h, "Three forwarding flags: where the port opens, and which way traffic flows")
+    rows = (
+        (100, "ssh -L 5432:db-internal:5432 jump-host", "left", "listens 127.0.0.1:5432", "jump-host",
+         "db-internal:5432", "jump-host connects onward", ">"),
+        (275, "ssh -R 9000:localhost:3000 shared-host", "right", "listens 127.0.0.1:9000", "shared-host",
+         "your localhost:3000", "connection comes back to you", "<"),
+        (450, "ssh -D 1080 remote-host", "left", "SOCKS on 127.0.0.1:1080", "remote-host",
+         "any host the client names", "remote-host connects onward", ">"),
+    )
+    for y, cmd, listen_side, listen, server, dest, note, way in rows:
+        parts.append(code(40, y, cmd, AMBER_LIGHT, 13, "start", weight="bold"))
+        top = y + 18
+        parts.append(card(40, top, 200, 96, BLUE, 0.13))
+        parts.append(text(140, top + 24, "Your laptop", 13, BLUE, weight="bold"))
+        parts.append(card(480, top, 170, 96, YELLOW, 0.13))
+        parts.append(text(565, top + 24, server, 13, YELLOW, weight="bold"))
+        parts.append(f'<rect x="242" y="{top + 40}" width="236" height="34" rx="17" fill="{YELLOW}" '
+                     f'fill-opacity="0.13" stroke="{YELLOW}" stroke-width="2"/>')
+        parts.append(label(360, top + 34, "SSH connection", YELLOW, 10, weight="bold"))
+        lx = 140 if listen_side == "left" else 565
+        pw = 172 if listen_side == "left" else 156
+        parts.append(f'<rect x="{lx - pw / 2}" y="{top + 58}" width="{pw}" height="26" rx="13" fill="{GREEN}" '
+                     f'fill-opacity="0.2" stroke="{GREEN}" stroke-width="2"/>')
+        parts.append(code(lx, top + 76, listen, GREEN, 11, weight="bold"))
+        if way == ">":
+            parts.append(arrow(250, top + 57, 470, top + 57, GREEN, dash="8 5", wdt=2.5))
+            if "any host" in dest:
+                for dy in (-26, 0, 26):
+                    parts.append(arrow(652, top + 48, 712, top + 48 + dy, GREEN, wdt=2))
+            else:
+                parts.append(arrow(652, top + 48, 712, top + 48, GREEN, wdt=2.5))
+            parts.append(card(716, top + 22, 150, 52, GREEN, 0.1))
+            parts.append(code(791, top + 53, dest if len(dest) < 20 else "any host", TEXT, 11, weight="bold"))
+            if "any host" in dest:
+                parts.append(text(791, top + 92, "the client names it", 10, MUTED, italic=True))
+        else:
+            parts.append(card(716, top + 22, 150, 52, PURPLE, 0.1))
+            parts.append(text(791, top + 45, "a process on", 11, PURPLE, weight="bold"))
+            parts.append(text(791, top + 62, "shared-host", 11, PURPLE, weight="bold"))
+            parts.append(arrow(712, top + 48, 656, top + 48, PURPLE, wdt=2.5))
+            parts.append(arrow(470, top + 57, 250, top + 57, GREEN, dash="8 5", wdt=2.5))
+            parts.append(code(140, top + 50, dest, TEXT, 11, weight="bold"))
+        parts.append(text(360, top + 110, note, 11, MUTED, italic=True))
+    parts.append(text(w / 2, 612, "Green marks the listening port. By default each one binds to loopback, "
+                      "so only that machine can use it.", 12, TEXT))
+    return svg(w, h, "\n".join(parts),
+               "Three SSH forwarding flags side by side. With ssh -L 5432:db-internal:5432 jump-host, the port opens "
+               "on your laptop at 127.0.0.1:5432; traffic rides the SSH connection to jump-host, which connects onward "
+               "to db-internal:5432. With ssh -R 9000:localhost:3000 shared-host, the port opens on shared-host at "
+               "127.0.0.1:9000; a process on shared-host connects to it, and the traffic rides back through the SSH "
+               "connection to localhost:3000 on your laptop. With ssh -D 1080 remote-host, a SOCKS proxy opens on "
+               "your laptop at 127.0.0.1:1080, and remote-host connects onward to whatever host the client names. "
+               "Each listening port binds to loopback by default, so only that machine can use it.")
 
 
 # http/from_url_to_endpoint.md -----------------------------------------------------------------------------------
@@ -373,20 +431,20 @@ def preflight():
 
 # tls/certificate_management.md ----------------------------------------------------------------------------------
 def acme():
-    return seq("ACME DNS-01: proving you control the domain, then automating it forever",
+    return seq("ACME DNS-01: proving you control the domain, then renewing on a schedule",
                (("ACME client", BLUE), ("Let's Encrypt (CA)", GREEN), ("Your DNS zone", PURPLE)),
                (("msg", 0, 1, "I want a certificate for api.example.com", BLUE, False),
                 ("msg", 1, 0, "Prove it: publish this challenge value", GREEN, False),
                 ("msg", 0, 2, "TXT _acme-challenge.api.example.com", BLUE, False),
                 ("msg", 1, 2, "query the TXT record", GREEN, False),
                 ("msg", 2, 1, "value matches", PURPLE, True),
-                ("msg", 1, 0, "signed certificate, valid 90 days", GREEN, False),
-                ("note", 0, 0, "store the keypair, schedule renewal\nat about day 60, repeat forever", YELLOW)),
+                ("msg", 1, 0, "signed certificate, short-lived", GREEN, False),
+                ("note", 0, 0, "store the keypair, renew at about\ntwo-thirds of the lifetime, repeat", YELLOW)),
                "The ACME DNS-01 challenge. The ACME client asks Let's Encrypt for a certificate for api.example.com. "
                "Let's Encrypt replies: prove it, publish this challenge value. The client creates the TXT record "
                "_acme-challenge.api.example.com in your DNS zone; Let's Encrypt queries it, the value matches, and it "
-               "issues a signed certificate valid for 90 days. The client stores the keypair and schedules renewal at "
-               "about day 60, forever.", step=50)
+               "issues a signed, short-lived certificate. The client stores the keypair and renews at about "
+               "two-thirds of the certificate's lifetime, then repeats.", step=50)
 
 
 # load_balancers/load_balancer_basics.md -------------------------------------------------------------------------
@@ -419,7 +477,7 @@ def fan_out():
 
 FIGURES = {
     "tls_basics": {"handshake.svg": handshake, "chain_of_trust.svg": chain_of_trust},
-    "ssh_tunnels": {"tunnel.svg": tunnel},
+    "ssh_tunnels": {"tunnel.svg": tunnel, "forwards.svg": forwards},
     "from_url_to_endpoint": {"url_journey.svg": url_journey},
     "https_for_apis": {"termination.svg": termination, "mtls.svg": mtls},
     "reverse_proxies_and_gateways": {"front_door.svg": front_door},
