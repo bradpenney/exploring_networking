@@ -64,12 +64,7 @@ This site is for engineers who get paged when an endpoint goes dark, and for tho
 
 ## Part of the BradPenney.io Network
 
-This site is one of a family of technical learning sites, each covering its own layer:
-
-- **[linux.bradpenney.io](https://linux.bradpenney.io)** — Linux teaches the network commands; this site teaches when and why to use them.
-- **[k8s.bradpenney.io](https://k8s.bradpenney.io)** — Kubernetes teaches Services and Ingress; this site teaches how they actually route traffic.
-- **[tools.bradpenney.io](https://tools.bradpenney.io)** — the Dev Tools site teaches `curl` and `dig`; this site teaches what to send and how to read the response.
-- **[cs.bradpenney.io](https://cs.bradpenney.io)** — Computer Science covers the ideas underneath: the client-server request lifecycle, HTTP statelessness, and public-key cryptography.
+--8<-- "snippets/network.md"
 
 ## Getting Started
 

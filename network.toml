@@ -1,0 +1,9 @@
+# This site's place in the bradpenney.io network. exploring-toolkit network build
+# turns it, with the toolkit's site registry, into snippets/network.md.
+id = "networking"
+
+[reasons]  # why this site links each sibling on its track; others use the registry blurb
+linux = "the network commands themselves; this site covers when and why to reach for them"
+kubernetes = "Services and Ingress; this site covers how they actually route traffic"
+tools = "`curl` and `dig`; this site covers what to send and how to read the response"
+cs = "the ideas underneath, such as the client-server request lifecycle, HTTP statelessness and public-key cryptography"
