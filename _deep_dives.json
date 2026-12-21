@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "tls",
+    "title": "TLS",
+    "icon": ":material-lock-check:",
+    "steps": [
+      {
+        "title": "TLS Basics: Certificates, Handshakes, and the Chain of Trust",
+        "path": "essentials/tls/tls_basics.md"
+      },
+      {
+        "title": "HTTPS for APIs: Where the Connection Gets Secured",
+        "path": "essentials/tls/https_for_apis.md"
+      },
+      {
+        "title": "Automating TLS Certificates: ACME and Let's Encrypt",
+        "path": "efficiency/tls/certificate_management.md"
+      }
+    ]
+  }
+]

@@ -23,7 +23,7 @@ description: "Where does HTTPS encryption actually stop, and what guards the hop
 
         [Start the deep dive →](tls_basics.md)
 
-    -   :material-web: __How APIs Actually Work__ — step 8 of 11
+    -   :material-web: __How APIs Actually Work__ — step 8 of 10
 
         ---
 

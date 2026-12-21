@@ -15,7 +15,7 @@ description: "What does 'exposing an endpoint' actually mean? Follow a URL throu
 
     <div class="grid cards two-col" markdown>
 
-    -   :material-web: __How APIs Actually Work__ — step 3 of 11
+    -   :material-web: __How APIs Actually Work__ — step 3 of 10
 
         ---
 

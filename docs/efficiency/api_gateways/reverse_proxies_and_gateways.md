@@ -15,7 +15,7 @@ description: "Production APIs sit behind a front door. Learn how reverse proxies
 
     <div class="grid cards" markdown>
 
-    -   :material-web: __How APIs Actually Work__ — step 9 of 11
+    -   :material-web: __How APIs Actually Work__ — step 9 of 10
 
         ---
 

@@ -15,11 +15,11 @@ description: "CORS is why an API works in curl but fails in the browser. Learn w
 
     <div class="grid cards" markdown>
 
-    -   :material-web: __How APIs Actually Work__ — step 10 of 11
+    -   :material-web: __How APIs Actually Work__ — step 10 of 10
 
         ---
 
-        ← [Reverse Proxies and API Gateways](https://networking.bradpenney.io/efficiency/api_gateways/reverse_proxies_and_gateways/) · **you are here** · *API Design Principles: REST, Idempotency, Versioning (coming soon)* →
+        ← [Reverse Proxies and API Gateways](https://networking.bradpenney.io/efficiency/api_gateways/reverse_proxies_and_gateways/) · **you are here** · *(last step)* →
 
         [Start the pathway →](https://bradpenney.io/pathways/how-apis-work)
 
