@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" role="img" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+<title>The chain of trust. The root CA certificate, already in the client's trust store, signs the intermediate CA certificate, which signs the leaf certificate for api.example.com. The server sends the leaf and the intermediate; the client verifies each signature upward until it reaches a root it already trusts. A missing intermediate breaks the chain even when every certificate is valid.</title>
+<defs><radialGradient id="eball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cbd5e0"/><stop offset="1" stop-color="#4a5568"/></radialGradient><radialGradient id="vball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff7e0"/><stop offset="0.45" stop-color="#f59e0b"/><stop offset="1" stop-color="#92400e"/></radialGradient><radialGradient id="core" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#e2e8f0"/><stop offset="0.45" stop-color="#718096"/><stop offset="1" stop-color="#1a202c"/></radialGradient><radialGradient id="silverball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#c0c6cf"/><stop offset="1" stop-color="#5a6270"/></radialGradient><radialGradient id="copperball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#ffd2b0"/><stop offset="0.45" stop-color="#c8733c"/><stop offset="1" stop-color="#5e2b10"/></radialGradient><radialGradient id="goldball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.45" stop-color="#e6b422"/><stop offset="1" stop-color="#7a5a00"/></radialGradient><radialGradient id="alball" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="#f0f6ff"/><stop offset="0.45" stop-color="#a8b8cc"/><stop offset="1" stop-color="#4a5868"/></radialGradient><radialGradient id="glow" r="50%"><stop offset="0" stop-color="#f59e0b" stop-opacity="0.55"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient><linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3748" stop-opacity="0.45"/><stop offset="1" stop-color="#1a202c" stop-opacity="0.15"/></linearGradient><linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/><stop offset="0.45" stop-color="#ffffff" stop-opacity="0.05"/><stop offset="0.55" stop-color="#000000" stop-opacity="0"/><stop offset="1" stop-color="#000000" stop-opacity="0.35"/></linearGradient><filter id="softglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker></defs>
+<rect x="15" y="15" width="870" height="440" rx="14" fill="url(#panel)" stroke="#4a5568" stroke-opacity="0.6"/>
+<text x="450.0" y="48.0" font-size="16" fill="#fbbf24" text-anchor="middle" font-weight="bold">The chain of trust: each certificate is signed by the one above it</text>
+<ellipse cx="358.4" cy="165.0" rx="164.4" ry="5.0" fill="#000" fill-opacity="0.4"/>
+<polygon points="200.0,104.0 500.0,104.0 516.8,93.2 216.8,93.2" fill="#aa8850"/>
+<rect x="200.0" y="104.0" width="300.0" height="56.0" fill="#865606"/>
+<rect x="200.0" y="104.0" width="300.0" height="56.0" fill="url(#gloss)" opacity="0.6"/>
+<polygon points="500.0,160.0 500.0,104.0 516.8,93.2 516.8,149.2" fill="#492f03"/>
+<text x="358.0" y="124.0" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Root CA certificate</text>
+<text x="358.0" y="142.0" font-size="11" fill="#e6e6e6" text-anchor="middle" font-weight="normal" font-style="italic">already in the client's TRUST STORE</text>
+<ellipse cx="358.4" cy="285.0" rx="164.4" ry="5.0" fill="#000" fill-opacity="0.4"/>
+<polygon points="200.0,224.0 500.0,224.0 516.8,213.2 216.8,213.2" fill="#6587a2"/>
+<rect x="200.0" y="224.0" width="300.0" height="56.0" fill="#24547b"/>
+<rect x="200.0" y="224.0" width="300.0" height="56.0" fill="url(#gloss)" opacity="0.6"/>
+<polygon points="500.0,280.0 500.0,224.0 516.8,213.2 516.8,269.2" fill="#132e43"/>
+<text x="358.0" y="244.0" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Intermediate CA certificate</text>
+<text x="358.0" y="262.0" font-size="11" fill="#e6e6e6" text-anchor="middle" font-weight="normal" font-style="italic">sent by the server</text>
+<ellipse cx="358.4" cy="405.0" rx="164.4" ry="5.0" fill="#000" fill-opacity="0.4"/>
+<polygon points="200.0,344.0 500.0,344.0 516.8,333.2 216.8,333.2" fill="#67937a"/>
+<rect x="200.0" y="344.0" width="300.0" height="56.0" fill="#276642"/>
+<rect x="200.0" y="344.0" width="300.0" height="56.0" fill="url(#gloss)" opacity="0.6"/>
+<polygon points="500.0,400.0 500.0,344.0 516.8,333.2 516.8,389.2" fill="#153824"/>
+<text x="358.0" y="364.0" font-size="13" fill="#e6e6e6" text-anchor="middle" font-weight="bold">Leaf certificate</text>
+<text x="358.0" y="382.0" font-size="11" fill="#e6e6e6" text-anchor="middle" font-weight="normal" font-style="italic">api.example.com, sent by the server</text>
+<line x1="260.0" y1="166.0" x2="260.0" y2="202.0" stroke="#718096" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="250.0" y="188.0" font-size="11" fill="#a0aec0" text-anchor="end" font-weight="normal" font-style="italic">signs</text>
+<line x1="260.0" y1="286.0" x2="260.0" y2="322.0" stroke="#718096" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text paint-order="stroke" stroke="#252c39" stroke-width="5" stroke-linejoin="round" x="250.0" y="308.0" font-size="11" fill="#a0aec0" text-anchor="end" font-weight="normal" font-style="italic">signs</text>
+<rect x="170" y="88" width="380" height="86" rx="14" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M560,380 C680,380 680,140 562,140" fill="none" stroke="#d69e2e" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="690.0" y="240.0" font-size="12" fill="#d69e2e" text-anchor="start" font-weight="bold">The client verifies</text>
+<text x="690.0" y="258.0" font-size="11" fill="#a0aec0" text-anchor="start" font-weight="normal" font-style="italic">upward: each signature,</text>
+<text x="690.0" y="274.0" font-size="11" fill="#a0aec0" text-anchor="start" font-weight="normal" font-style="italic">until it reaches a root</text>
+<text x="690.0" y="290.0" font-size="11" fill="#a0aec0" text-anchor="start" font-weight="normal" font-style="italic">it already trusts.</text>
+<text x="450.0" y="445.0" font-size="12" fill="#e6e6e6" text-anchor="middle" font-weight="normal">A missing intermediate breaks the chain even when every certificate is valid.</text>
+</svg>
