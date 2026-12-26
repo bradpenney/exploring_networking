@@ -36,12 +36,6 @@ Content is structured by **urgency and depth**, in the same three tiers as the r
 
     Design and operate the layer that exposes and secures your services: CORS (Cross-Origin Resource Sharing), reverse proxies and API gateways, and automated TLS certificates with ACME.
 
--   :material-target: **Mastery** *(in progress)*
-
-    ---
-
-    Advanced architecture, performance, and scale. It will cover service mesh, packet capture and deep troubleshooting, network performance tuning, and multi-region networking.
-
 </div>
 
 ## Deep Dives
